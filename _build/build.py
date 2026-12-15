@@ -56,7 +56,11 @@ FOOT=f'''<footer><div class="wrap">
 <p class="legal">Responsável Técnico: André Meireles | {REG}<br>Copyright © 2026 – Todos os direitos reservados Dr. André Meireles<br>Hematologista na Vila Olímpia – São Paulo</p>
 </div></footer>
 <a class="wa" href="{WA}" target="_blank" rel="noopener" aria-label="Fale pelo WhatsApp">{WA_SVG}</a>
-<script>document.querySelectorAll('a[href^="https://wa.me"]').forEach(function(a){{a.addEventListener('click',function(){{gtag('event','whatsapp_click');}});}});</script>
+<script>
+function conv(sel,label){{document.querySelectorAll(sel).forEach(function(a){{a.addEventListener('click',function(){{gtag('event','conversion',{{send_to:'AW-18030273665/'+label}});}});}});}}
+conv('a[href^="https://wa.me"]','7hwQCKzZ-4wcEIHJwJVD');
+conv('a[href$="#agendamento"]','BGLuCN6siY0cEIHJwJVD');
+</script>
 </body></html>
 '''
 LIVANCE='''<style>#iframe-livance{width:1px;min-width:100%;}</style>
