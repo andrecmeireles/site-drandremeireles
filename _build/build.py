@@ -59,6 +59,17 @@ FOOT=f'''<footer><div class="wrap">
 <script>
 function conv(sel,label){{document.querySelectorAll(sel).forEach(function(a){{a.addEventListener('click',function(){{gtag('event','conversion',{{send_to:'AW-18030273665/'+label}});}});}});}}
 conv('a[href^="https://wa.me"]','7hwQCKzZ-4wcEIHJwJVD');
+/* Origem da visita no texto pronto do WhatsApp: o painel do consultório reconhece estas frases (repo secretaria-whatsapp, src/contatos.ts). */
+(function(){{
+var frases={{ads:'Olá! Vi o anúncio do Dr. André Meireles no Google e gostaria de agendar uma consulta.',google:'Olá! Encontrei o site do Dr. André Meireles no Google e gostaria de agendar uma consulta.',instagram:'Olá! Vim pelo Instagram do Dr. André Meireles e gostaria de agendar uma consulta.'}};
+var q=new URLSearchParams(location.search),fonte=(q.get('utm_source')||'').toLowerCase(),de='',o='';
+try{{de=new URL(document.referrer).hostname;}}catch(e){{}}
+if(q.get('gclid')||q.get('gbraid')||q.get('wbraid')||(fonte==='google'&&/^(cpc|ppc|paid)/i.test(q.get('utm_medium')||'')))o='ads';
+else if(/^(ig|instagram)/.test(fonte)||/(^|\\.)instagram\\.com$/.test(de))o='instagram';
+else if(/(^|\\.)google\\.[a-z.]+$/.test(de))o='google';
+try{{if(o)sessionStorage.setItem('origem',o);else o=sessionStorage.getItem('origem')||'';}}catch(e){{}}
+if(frases[o])document.querySelectorAll('a[href^="https://wa.me"]').forEach(function(a){{a.href=a.href.split('?')[0]+'?text='+encodeURIComponent(frases[o]);}});
+}})();
 conv('a[href$="#agendamento"]','BGLuCN6siY0cEIHJwJVD');
 </script>
 </body></html>
